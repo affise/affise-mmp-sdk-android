@@ -19,7 +19,7 @@ android {
         minSdk 24
         targetSdk 35
         versionCode 1
-        versionName "1.7.17 build (${buildTime()}) "
+        versionName "1.7.18 build (${buildTime()}) "
 
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         vectorDrawables {
@@ -59,6 +59,7 @@ dependencies {
     implementation(project("::module-link"))
     implementation(project("::module-network"))
     implementation(project("::module-phone"))
+    implementation(project("::module-hardware"))
     implementation(project("::module-status"))
     implementation(project("::module-subscription"))
 //    implementation(project("::module-meta"))

@@ -17,10 +17,7 @@ import com.affise.attribution.usecase.FirstAppOpenUseCase
 import com.affise.attribution.usecase.DeviceUseCase
 import com.affise.attribution.usecase.DiskUseCase
 import com.affise.attribution.usecase.PackageInfoUseCase
-import com.affise.attribution.usecase.ProcessInfoUseCase
 import com.affise.attribution.usecase.PushTokenUseCase
-import com.affise.attribution.usecase.RemarketingUseCase
-import com.affise.attribution.usecase.ScreenUseCase
 import com.affise.attribution.usecase.StoreInstallReferrerUseCase
 import com.affise.attribution.usecase.StoreUseCase
 
@@ -39,10 +36,7 @@ internal class PropertiesProviderFactory(
     private val logsManager: LogsManager,
     private val deeplinkClickRepository: DeeplinkClickRepository,
     private val deviceUseCase: DeviceUseCase,
-    private val screenUseCase: ScreenUseCase,
-    private val processInfoUseCase: ProcessInfoUseCase,
     private val diskUseCase: DiskUseCase,
-    private val remarketingUseCase: RemarketingUseCase,
     private val storeUseCase: StoreUseCase,
     private val pushTokenUseCase: PushTokenUseCase,
     private val packageInfoUseCase: PackageInfoUseCase,
@@ -81,8 +75,6 @@ internal class PropertiesProviderFactory(
                         ?.takeIf { it > 0 }
                         ?: firstOpenTimeProvider.provideWithDefault()
                 },
-                CpuTypeProvider(buildConfigPropertiesProvider),
-                HardwareNameProvider(buildConfigPropertiesProvider),
                 DeviceManufacturerProvider(buildConfigPropertiesProvider),
                 DeeplinkClickPropertyProvider(deeplinkClickRepository),
                 EmptyStringProvider(ProviderType.DEVICE_ATLAS_ID, 26.0f),
@@ -92,18 +84,6 @@ internal class PropertiesProviderFactory(
                 RefTokensProvider(sharedPreferences),
                 InstallReferrerProvider(storeInstallReferrerUseCase),
                 InstallReferrerUpdatedProvider(storeInstallReferrerUseCase),
-                UserAgentProvider(),
-                MCCProvider(packageInfoUseCase),
-                MNCProvider(packageInfoUseCase),
-                RegionProvider(),
-                CountryProvider(),
-                LanguageProvider(remarketingUseCase),
-                DeviceNameProvider(packageInfoUseCase),
-                DeviceTypeProvider(packageInfoUseCase),
-                ScreenWidthProvider(screenUseCase),
-                ScreenHeightProvider(screenUseCase),
-                DensityProvider(screenUseCase),
-                CpuCoresProvider(processInfoUseCase),
                 TotalDiskProvider(diskUseCase),
                 FreeDiskProvider(diskUseCase),
                 OsNameProvider(buildConfigPropertiesProvider),
@@ -111,12 +91,10 @@ internal class PropertiesProviderFactory(
                 SdkPlatformNameProvider(),
                 ApiLevelOSProvider(buildConfigPropertiesProvider),
                 AffSDKVersionProvider(),
-                OSVersionProvider(buildConfigPropertiesProvider),
                 RandomUserIdProvider(appUUIDs),
                 IsEmulatorProvider(deviceUseCase),
                 IsProductionPropertyProvider(initPropertiesStorage),
                 IsRootedProvider(deviceUseCase),
-                TimezoneDeviceProvider(),
                 EmptyStringProvider(ProviderType.AFFISE_EVENT_TOKEN, 52.0f),
                 EmptyStringProvider(ProviderType.AFFISE_EVENT_NAME, 53.0f),
                 lastSessionTimeProvider,
@@ -131,9 +109,6 @@ internal class PropertiesProviderFactory(
 //                AffSDKSecretIdProvider(initPropertiesStorage),
                 PushTokenProvider(pushTokenUseCase),
                 PushTokenServiceProvider(pushTokenUseCase),
-                OsAndVersionProvider(remarketingUseCase),
-                DeviceProvider(remarketingUseCase),
-                BuildProvider(remarketingUseCase),
             )
         )
     }

@@ -31,7 +31,8 @@ internal class AppUUIDsImpl(
             ?.sign(SignType.PERSISTENT)
 
         if (!affDeviceId.isNullOrBlank()) {
-            return affDeviceId
+            preferences.saveString(AppUUIDs.AFF_DEVICE_ID, affDeviceId)
+            return preferences.getString(AppUUIDs.AFF_DEVICE_ID, affDeviceId.sign(SignType.NO_PREF))
         }
 
         val genUUID = generateUUID().toString()
@@ -77,7 +78,8 @@ internal class AppUUIDsImpl(
         }
 
         if (!affUserId.isNullOrBlank()) {
-            return affUserId
+            preferences.saveString(AppUUIDs.RANDOM_USER_ID, affUserId)
+            return preferences.getString(AppUUIDs.RANDOM_USER_ID, affUserId.sign(SignType.NO_PREF))
         }
 
         val genUUID = generateUUID().toString().sign(SignType.RANDOM)

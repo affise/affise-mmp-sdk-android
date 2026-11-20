@@ -14,12 +14,4 @@ interface PackageInfoUseCase {
      * Get initiating app package name
      */
     fun getInitiatingPackageName(): String?
-
-    fun getMCC(): String
-
-    fun getMNC(): String
-
-    fun getDeviceName(): String?
-
-    fun getDeviceType(): String?
 }

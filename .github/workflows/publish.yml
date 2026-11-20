@@ -51,6 +51,7 @@ jobs:
           ./gradlew :module-meta:assembleRelease --no-daemon --no-parallel
           ./gradlew :module-network:assembleRelease --no-daemon --no-parallel
           ./gradlew :module-phone:assembleRelease --no-daemon --no-parallel
+          ./gradlew :module-hardware:assembleRelease --no-daemon --no-parallel
           ./gradlew :module-status:assembleRelease --no-daemon --no-parallel
           ./gradlew :module-subscription:assembleRelease --no-daemon --no-parallel
           ./gradlew :module-rustore:assembleRelease --no-daemon --no-parallel
@@ -147,6 +148,17 @@ jobs:
           SNAPSHOT: ${{ secrets.SNAPSHOT }}
         run: ./gradlew :module-phone:publishToSonatype closeAndReleaseSonatypeStagingRepository --no-daemon --no-parallel
   
+      - name: Publish Module Hardware
+        if: ${{ !cancelled() }}
+        env:
+          OSSRH_USERNAME: ${{ secrets.OSSRH_USERNAME }}
+          OSSRH_PASSWORD: ${{ secrets.OSSRH_PASSWORD }}
+          SIGNING_KEY: ${{ secrets.SIGNING_KEY }}
+          SIGNING_PASSWORD: ${{ secrets.SIGNING_PASSWORD }}
+          SIGNING_KEY_ID: ${{ secrets.SIGNING_KEY_ID }}
+          SNAPSHOT: ${{ secrets.SNAPSHOT }}
+        run: ./gradlew :module-hardware:publishToSonatype closeAndReleaseSonatypeStagingRepository --no-daemon --no-parallel
+
       - name: Publish Module Status
         if: ${{ !cancelled() }}
         env:
@@ -337,6 +349,20 @@ jobs:
           upload_url: ${{ steps.create_release.outputs.upload_url }}
           asset_path: module-phone/build/outputs/aar/module-phone-release.aar
           asset_name: module-phone-${{ steps.version_tag.outputs.VERSION }}.aar
+          asset_content_type: application/aar
+
+      # Release Upload Module Hardware
+      - name: Upload Release Module Hardware AAR 📦
+        continue-on-error: true
+        if: ${{ !cancelled() }}
+        id: upload-module-hardware-asset
+        uses: actions/upload-release-asset@v1
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        with:
+          upload_url: ${{ steps.create_release.outputs.upload_url }}
+          asset_path: module-hardware/build/outputs/aar/module-hardware-release.aar
+          asset_name: module-hardware-${{ steps.version_tag.outputs.VERSION }}.aar
           asset_content_type: application/aar
 
       # Release Upload Module Status

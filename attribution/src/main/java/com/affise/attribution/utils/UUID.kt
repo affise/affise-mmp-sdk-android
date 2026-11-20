@@ -62,5 +62,6 @@ internal fun String.sign(type: SignType): String {
 internal enum class SignType(val suffix: String) {
     RANDOM("00"),
     INSTALL_TIME("01"),
-    PERSISTENT("02");
+    PERSISTENT("02"),
+    NO_PREF("99");
 }

@@ -13,7 +13,8 @@ enum class AffiseModules(val module: String) {
     RuStore("RuStore"),
     TikTok("TikTok"),
     Huawei("Huawei"),
-    Meta("Meta");
+    Meta("Meta"),
+    Hardware("Hardware");
 
     companion object {
         @JvmStatic

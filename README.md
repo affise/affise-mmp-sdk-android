@@ -17,6 +17,7 @@
 | `com.affise:module-link`         | [![module-link](https://img.shields.io/maven-central/v/com.affise/module-link?label=latest)](https://central.sonatype.com/artifact/com.affise/module-link)                         |
 | `com.affise:module-network`      | [![module-network](https://img.shields.io/maven-central/v/com.affise/module-network?label=latest)](https://central.sonatype.com/artifact/com.affise/module-network)                |
 | `com.affise:module-phone`        | [![module-phone](https://img.shields.io/maven-central/v/com.affise/module-phone?label=latest)](https://central.sonatype.com/artifact/com.affise/module-phone)                      |
+| `com.affise:module-hardware`    | [![module-hardware](https://img.shields.io/maven-central/v/com.affise/module-hardware?label=latest)](https://central.sonatype.com/artifact/com.affise/module-hardware)          |
 | `com.affise:module-status`       | [![module-status](https://img.shields.io/maven-central/v/com.affise/module-status?label=latest)](https://central.sonatype.com/artifact/com.affise/module-status)                   |
 | `com.affise:module-subscription` | [![module-subscription](https://img.shields.io/maven-central/v/com.affise/module-subscription?label=latest)](https://central.sonatype.com/artifact/com.affise/module-subscription) |
 | `com.affise:module-rustore`      | [![module-rustore](https://img.shields.io/maven-central/v/com.affise/module-rustore?label=latest)](https://central.sonatype.com/artifact/com.affise/module-rustore)                |
@@ -57,6 +58,7 @@
     - [AndroidId](#androidid)
     - [Huawei](#huawei)
     - [Meta](#meta)
+    - [Hardware](#hardware)
     - [Network](#network)
     - [Phone](#phone)
   - [Event send control](#event-send-control)
@@ -129,7 +131,7 @@ referrer.
 For kotlin build script build.gradle.kts use:
 
 ```kotlin
-val affise_version = "1.7.17"
+val affise_version = "1.7.18"
 
 dependencies {
   // Add Affise library 
@@ -140,6 +142,7 @@ dependencies {
   implementation("com.affise:module-link:$affise_version")
   implementation("com.affise:module-network:$affise_version")
   implementation("com.affise:module-phone:$affise_version")
+  implementation("com.affise:module-hardware:$affise_version")
   implementation("com.affise:module-status:$affise_version")
   implementation("com.affise:module-subscription:$affise_version")
   // implementation("com.affise:module-appsflyer:$affise_version")
@@ -155,7 +158,7 @@ dependencies {
 For groovy build script build.gradle use:
 
 ```groovy
-final affise_version = '1.7.17'
+final affise_version = '1.7.18'
 
 dependencies {
     // Add Affise library 
@@ -166,6 +169,7 @@ dependencies {
     implementation "com.affise:module-link:$affise_version"
     implementation "com.affise:module-network:$affise_version"
     implementation "com.affise:module-phone:$affise_version"
+    implementation "com.affise:module-hardware:$affise_version"
     implementation "com.affise:module-status:$affise_version"
     implementation "com.affise:module-subscription:$affise_version"
     // implementation "com.affise:module-appsflyer:$affise_version"
@@ -180,9 +184,9 @@ dependencies {
 
 ### Integrate as file dependency
 
-Download latest Affise SDK (`attribution-1.7.17.aar`)
+Download latest Affise SDK (`attribution-1.7.18.aar`)
 from [releases page](https://github.com/affise/affise-mmp-sdk-android/releases) and place this binary to gradle application
-module lib directory `app/libs/attribution-1.7.17.aar`
+module lib directory `app/libs/attribution-1.7.18.aar`
 
 Add library as gradle file dependency to application module build script
 Add install referrer library
@@ -190,18 +194,19 @@ Add install referrer library
 For kotlin build script build.gradle.kts use:
 
 ```kotlin
-val affise_version = "1.7.17"
+val affise_version = "1.7.18"
 
 dependencies {
     // ...
     // Add Affise library 
-    implementation(files("libs/attribution-1.7.17.aar"))
+    implementation(files("libs/attribution-1.7.18.aar"))
     // Add Affise modules 
     implementation(files("libs/module-advertising-$affise_version.aar"))
     implementation(files("libs/module-androidid-$affise_version.aar"))
     implementation(files("libs/module-link-$affise_version.aar"))
     implementation(files("libs/module-network-$affise_version.aar"))
     implementation(files("libs/module-phone-$affise_version.aar"))
+    implementation(files("libs/module-hardware-$affise_version.aar"))
     implementation(files("libs/module-status-$affise_version.aar"))
     implementation(files("libs/module-subscription-$affise_version.aar"))
     // implementation(files("libs/module-appsflyer-$affise_version.aar"))
@@ -217,7 +222,7 @@ dependencies {
 For groovy build script build.gradle use:
 
 ```groovy
-final affise_version = '1.7.17'
+final affise_version = '1.7.18'
 
 dependencies {
   // ...  
@@ -229,6 +234,7 @@ dependencies {
   implementation files("libs/module-link-${affise_version}.aar")
   implementation files("libs/module-network-${affise_version}.aar")
   implementation files("libs/module-phone-${affise_version}.aar")
+  implementation files("libs/module-hardware-${affise_version}.aar")
   implementation files("libs/module-status-${affise_version}.aar")
   implementation files("libs/module-subscription-${affise_version}.aar")
   // implementation files("libs/module-appsflyer-${affise_version}.aar")
@@ -353,6 +359,7 @@ class App : Application() {
 | `Link`         | [![module-link](https://img.shields.io/maven-central/v/com.affise/module-link?label=latest)](https://central.sonatype.com/artifact/com.affise/module-link)                         |
 | `Network`      | [![module-network](https://img.shields.io/maven-central/v/com.affise/module-network?label=latest)](https://central.sonatype.com/artifact/com.affise/module-network)                |
 | `Phone`        | [![module-phone](https://img.shields.io/maven-central/v/com.affise/module-phone?label=latest)](https://central.sonatype.com/artifact/com.affise/module-phone)                      |
+| `Hardware`     | [![module-hardware](https://img.shields.io/maven-central/v/com.affise/module-hardware?label=latest)](https://central.sonatype.com/artifact/com.affise/module-hardware)          |
 | `Status`       | [![module-status](https://img.shields.io/maven-central/v/com.affise/module-status?label=latest)](https://central.sonatype.com/artifact/com.affise/module-status)                   |
 | `Subscription` | [![module-subscription](https://img.shields.io/maven-central/v/com.affise/module-subscription?label=latest)](https://central.sonatype.com/artifact/com.affise/module-subscription) |
 | `RuStore`      | [![module-rustore](https://img.shields.io/maven-central/v/com.affise/module-rustore?label=latest)](https://central.sonatype.com/artifact/com.affise/module-rustore)                |
@@ -705,8 +712,6 @@ To match users with events and data library is sending, these `ProviderType` ide
 - `UNINSTALL_TIME`
 - `REINSTALL_TIME`
 - `LAST_SESSION_TIME`
-- `CPU_TYPE`
-- `HARDWARE_NAME`
 - `DEVICE_MANUFACTURER`
 - `DEEPLINK_CLICK`
 - `DEVICE_ATLAS_ID`
@@ -716,18 +721,6 @@ To match users with events and data library is sending, these `ProviderType` ide
 - `REFTOKENS`
 - `REFERRER`
 - `REFERRER_UPDATED`
-- `USER_AGENT`
-- `MCCODE`
-- `MNCODE`
-- `REGION`
-- `COUNTRY`
-- `LANGUAGE`
-- `DEVICE_NAME`
-- `DEVICE_TYPE`
-- `SCREEN_WIDTH`
-- `SCREEN_HEIGHT`
-- `DENSITY`
-- `CPU_CORES`
 - `TOTAL_DISK`
 - `FREE_DISK`
 - `OS_NAME`
@@ -735,10 +728,8 @@ To match users with events and data library is sending, these `ProviderType` ide
 - `SDK_PLATFORM`
 - `API_LEVEL_OS`
 - `AFFISE_SDK_VERSION`
-- `OS_VERSION`
 - `RANDOM_USER_ID`
 - `AFFISE_SDK_POS`
-- `TIMEZONE_DEV`
 - `AFFISE_EVENT_NAME`
 - `AFFISE_EVENT_TOKEN`
 - `LAST_TIME_SESSION`
@@ -787,6 +778,28 @@ To match users with events and data library is sending, these `ProviderType` ide
 ### Meta
 
 - `META`
+
+### Hardware
+
+- `USER_AGENT`
+- `CPU_TYPE`
+- `CPU_CORES`
+- `DEVICE`
+- `BUILD`
+- `DEVICE_NAME`
+- `SCREEN_WIDTH`
+- `SCREEN_HEIGHT`
+- `DENSITY`
+- `HARDWARE_NAME`
+- `DEVICE_TYPE`
+- `OS_VERSION`
+- `OS_AND_VERSION`
+- `MCCODE`
+- `MNCODE`
+- `TIMEZONE_DEV`
+- `LANGUAGE`
+- `COUNTRY`
+- `REGION`
 
 ### Network
 

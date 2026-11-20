@@ -29,7 +29,6 @@ import com.affise.attribution.network.CloudRepository
 import com.affise.attribution.network.CloudRepositoryImpl
 import com.affise.attribution.network.HttpClient
 import com.affise.attribution.network.HttpClientImpl
-import com.affise.attribution.parameters.providers.UserAgentProvider
 import com.affise.attribution.parameters.base.PropertiesProviderFactory
 import com.affise.attribution.parameters.factory.PostBackModelFactory
 import com.affise.attribution.preferences.ApplicationLifecyclePreferencesRepositoryImpl
@@ -70,10 +69,7 @@ internal open class AffiseComponent(
             logsManager = logsManager,
             deeplinkClickRepository = isDeeplinkClickRepository,
             deviceUseCase = deviceUseCase,
-            screenUseCase = screenUseCase,
-            processInfoUseCase = processInfoUseCase,
             diskUseCase = diskUseCase,
-            remarketingUseCase = remarketingUseCase,
             storeUseCase = storeUseCase,
             pushTokenUseCase = pushTokenUseCase,
             packageInfoUseCase = packageInfoUseCase,
@@ -226,17 +222,12 @@ internal open class AffiseComponent(
         HttpClientImpl()
     }
 
-    private val userAgentProvider: UserAgentProvider? by lazy {
-        postBackModelFactory.getProvider<UserAgentProvider>()
-    }
-
     /**
      * CloudRepository
      */
     protected val cloudRepository: CloudRepository by lazy {
         CloudRepositoryImpl(
             httpClient,
-            userAgentProvider,
             postBackModelToJsonStringConverter
         )
     }
@@ -320,23 +311,8 @@ internal open class AffiseComponent(
         DeviceUseCaseImpl()
     }
 
-    private val screenUseCase: ScreenUseCase by lazy {
-        ScreenUseCaseImpl(app)
-    }
-
-    private val processInfoUseCase: ProcessInfoUseCase by lazy {
-        ProcessInfoUseCaseImpl()
-    }
-
     private val diskUseCase: DiskUseCase by lazy {
         DiskUseCaseImpl(app)
-    }
-
-    /**
-     * Provides [RemarketingUseCase]
-     */
-    private val remarketingUseCase: RemarketingUseCase by lazy {
-        RemarketingUseCaseImpl()
     }
 
     protected val persistentUseCase: PersistentUseCase by lazy {
