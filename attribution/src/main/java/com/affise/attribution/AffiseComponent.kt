@@ -29,6 +29,7 @@ import com.affise.attribution.network.CloudRepository
 import com.affise.attribution.network.CloudRepositoryImpl
 import com.affise.attribution.network.HttpClient
 import com.affise.attribution.network.HttpClientImpl
+import com.affise.attribution.parameters.ProviderManager
 import com.affise.attribution.parameters.base.PropertiesProviderFactory
 import com.affise.attribution.parameters.factory.PostBackModelFactory
 import com.affise.attribution.preferences.ApplicationLifecyclePreferencesRepositoryImpl
@@ -351,6 +352,10 @@ internal open class AffiseComponent(
         )
     }
 
+    private val providerManager: ProviderManager by lazy {
+        ProviderManager(storeInternalEventUseCase, sendDataToServerUseCase)
+    }
+
     /**
      * StoreInternalEventUseCase
      */
@@ -580,14 +585,16 @@ internal open class AffiseComponent(
                 stringToMD5Converter,
                 stringToSHA1Converter,
                 providersToJsonStringConverter,
-                    httpClient,
-                    postBackModelFactory,
-                    postBackModelToJsonStringConverter,
-                    sharedPreferences,
-                    initProperties,
-                    preferencesUseCase,
-                )
+                httpClient,
+                postBackModelFactory,
+                postBackModelToJsonStringConverter,
+                sharedPreferences,
+                initProperties,
+                preferencesUseCase,
+                activityCountProvider,
+                providerManager,
             )
+        )
         persistentUseCase.init(moduleManager)
         firstAppOpenUseCase.onAppCreated()
 

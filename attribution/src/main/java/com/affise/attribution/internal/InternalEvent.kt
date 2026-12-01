@@ -48,7 +48,7 @@ internal abstract class InternalEvent {
         return this
     }
 
-    fun send() {
-        InternalApi.sendInternalEvent(this)
+    fun send(onSaved: (() -> Unit)? = null) {
+        InternalApi.sendInternalEvent(this, onSaved)
     }
 }

@@ -9,5 +9,5 @@ internal interface StoreInternalEventUseCase {
     /**
      * Store InternalEvent
      */
-    fun storeInternalEvent(event: InternalEvent)
+    fun storeInternalEvent(event: InternalEvent, onSaved: (() -> Unit)? = null)
 }

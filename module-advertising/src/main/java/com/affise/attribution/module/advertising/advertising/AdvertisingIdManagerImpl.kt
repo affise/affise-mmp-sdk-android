@@ -4,6 +4,9 @@ import android.app.Application
 import android.content.Context
 import com.affise.attribution.executors.ExecutorServiceProvider
 import com.affise.attribution.logs.LogsManager
+import com.affise.attribution.parameters.ProviderManager
+import com.affise.attribution.parameters.ProviderType
+import com.affise.attribution.session.CurrentActiveActivityCountProvider
 import com.google.android.gms.ads.identifier.AdvertisingIdClient
 
 
@@ -16,49 +19,92 @@ import com.google.android.gms.ads.identifier.AdvertisingIdClient
  */
 internal class AdvertisingIdManagerImpl(
     private val executorProvider: ExecutorServiceProvider,
-    private val logsManager: LogsManager?
+    private val logsManager: LogsManager?,
+    private val activityCountProvider: CurrentActiveActivityCountProvider?,
+    private val providerManager: ProviderManager?,
 ) : AdvertisingIdManager {
 
     /**
      * Google Advertising ID
      */
-    private var advertisingId: String? = null
-    private var adPersonalization: Boolean = false
-    private var advertisingIdInfo: AdvertisingIdClient.Info? = null
+    private data class AdvertisingData(
+        val id: String? = null,
+        val adPersonalization: Boolean = false,
+        val trackingEnabled: Boolean = false
+    )
+
+    @Volatile
+    private var advertisingData = AdvertisingData()
+
+    @Volatile
+    private var isRefreshing = false
 
     /**
      * Init Advertising IdManager
      */
     override fun init(app: Application?) {
         app ?: return
+        refreshAdvertisingInfo(app)
+
+        activityCountProvider?.addForegroundStateListener { isForeground ->
+            if (!isForeground) return@addForegroundStateListener
+
+            val previousId = getAdvertisingId()
+            refreshAdvertisingInfo(app) {
+                val newId = getAdvertisingId()
+                if (!newId.isNullOrBlank() && newId != previousId) {
+                    providerManager?.sendValueChange(
+                        mapOf(ProviderType.GAID_ADID to newId)
+                    )
+                }
+            }
+        }
+    }
+
+    private fun refreshAdvertisingInfo(app: Application, onUpdated: (() -> Unit)? = null) {
+        synchronized(this) {
+            if (isRefreshing) return
+            isRefreshing = true
+        }
 
         executorProvider.provideExecutorService().execute {
             try {
-                advertisingIdInfo = getAdvertisingIdInfo(app)
-                //Get Google Advertising ID
-                advertisingId = getGoogleAdvertisingId()
-                adPersonalization = checkGoogleAdPersonalization()
+                val info = getAdvertisingIdInfo(app)
+                updateData(info)
             } catch (throwable: Throwable) {
                 //Log error
                 logsManager?.addDeviceError(throwable)
+            } finally {
+                isRefreshing = false
             }
+            onUpdated?.invoke()
         }
+    }
+
+    private fun updateData(info: AdvertisingIdClient.Info?) {
+        info ?: return
+        val id = getGoogleAdvertisingId(info)
+        advertisingData = AdvertisingData(
+            id = id,
+            adPersonalization = checkGoogleAdPersonalization(id),
+            trackingEnabled = info.isLimitAdTrackingEnabled.not()
+        )
     }
 
     /**
      * Get cashed Google Advertising ID
      * @return Google Advertising ID
      */
-    override fun getAdvertisingId() = advertisingId
+    override fun getAdvertisingId() = advertisingData.id
 
     /**
      * Get cashed Google Advertising Personalization
      * @return Google Advertising Personalization
      */
-    override fun getAdPersonalization() = adPersonalization
+    override fun getAdPersonalization() = advertisingData.adPersonalization
 
     override fun isAdvertiserTrackingEnabled(): Boolean {
-        return advertisingIdInfo?.isLimitAdTrackingEnabled?.not() ?: false
+        return advertisingData.trackingEnabled
     }
 
     private fun getAdvertisingIdInfo(context: Context) = try {
@@ -72,14 +118,14 @@ internal class AdvertisingIdManagerImpl(
     /**
      * Get Google Advertising ID
      */
-    private fun getGoogleAdvertisingId(): String? {
+    private fun getGoogleAdvertisingId(info: AdvertisingIdClient.Info?): String? {
         //Get Google Advertising ID
-        val advertisingId = advertisingIdInfo?.id
+        val advertisingId = info?.id
         if (advertisingId.isNullOrBlank()) return null
         return advertisingId
     }
 
-    private fun checkGoogleAdPersonalization(): Boolean {
+    private fun checkGoogleAdPersonalization(advertisingId: String?): Boolean {
         advertisingId?.let {
             return !it.startsWith("00000000-", false)
         }

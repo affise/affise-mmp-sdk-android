@@ -1,0 +1,55 @@
+name: Publication report
+description: Format package publication results for Telegram
+
+inputs:
+  title:
+    description: Release title
+    required: true
+  changelog-url:
+    description: URL of the release changelog
+    required: true
+  packages:
+    description: One package=status pair per line
+    required: true
+
+outputs:
+  message:
+    description: Formatted Markdown report
+    value: ${{ steps.format.outputs.message }}
+
+runs:
+  using: composite
+  steps:
+    - id: format
+      shell: python
+      env:
+        REPORT_TITLE: ${{ inputs.title }}
+        CHANGELOG_URL: ${{ inputs.changelog-url }}
+        PACKAGES: ${{ inputs.packages }}
+      run: |
+        import os
+
+        rows = []
+        all_published = True
+        for line in os.environ["PACKAGES"].splitlines():
+            if not line.strip():
+                continue
+            package, status = (value.strip() for value in line.split("=", 1))
+            if not package:
+                raise ValueError("Package name cannot be empty")
+            published = status == "success"
+            all_published = all_published and published
+            rows.append(f"{'✅' if published else '❌'} {package}")
+
+        if not rows:
+            raise ValueError("At least one package is required")
+
+        status = "🟢" if all_published else "🟡"
+        title = os.environ["REPORT_TITLE"]
+        changelog = os.environ["CHANGELOG_URL"]
+        with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as output:
+            print("message<<END_RELEASE_REPORT", file=output)
+            print(f"{status} {title}\n", file=output)
+            print("\n".join(rows), file=output)
+            print(f"\n[Changelog]({changelog})", file=output)
+            print("END_RELEASE_REPORT", file=output)

@@ -17,11 +17,12 @@ internal class StoreInternalEventUseCaseImpl(
     /**
      * Store [InternalEvent]
      */
-    override fun storeInternalEvent(event: InternalEvent) {
+    override fun storeInternalEvent(event: InternalEvent, onSaved: (() -> Unit)?) {
         //Execute in executor service
         executorServiceProvider.provideExecutorService().execute {
             //Save event
             repository.storeEvent(event, CloudConfig.getUrls())
+            onSaved?.invoke()
         }
     }
 }

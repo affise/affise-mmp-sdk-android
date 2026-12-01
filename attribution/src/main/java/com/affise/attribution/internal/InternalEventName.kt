@@ -2,7 +2,8 @@ package com.affise.attribution.internal
 
 
 enum class InternalEventName(val eventName: String) {
-    SESSION_START("SessionStart");
+    SESSION_START("SessionStart"),
+    PROVIDER_VALUE_CHANGE("ProviderValueChange");
 
     companion object {
         @JvmStatic

@@ -24,6 +24,9 @@ internal class CurrentActiveActivityCountProviderImpl(
      */
     private var activityStopListener: MutableList<(() -> Unit)> = mutableListOf()
 
+    private val foregroundStateListeners: MutableList<(Boolean) -> Unit> = mutableListOf()
+    private var isBackground: Boolean = false
+
     /**
      * Listener of start activity
      */
@@ -41,6 +44,9 @@ internal class CurrentActiveActivityCountProviderImpl(
     override fun init() {
         if (onStartedSubscription == null) {
             onStartedSubscription = ActivityLifecycleCallback { _ ->
+                val returnedFromBackground = activityCount == 0L && isBackground
+                isBackground = false
+
                 //Update open activity count
                 activityCount += 1
 
@@ -48,16 +54,27 @@ internal class CurrentActiveActivityCountProviderImpl(
                 activityCountListener.forEach {
                     it.invoke(activityCount)
                 }
+
+                if (returnedFromBackground) {
+                    foregroundStateListeners.forEach {
+                        it.invoke(true)
+                    }
+                }
             }.apply {
                 activityActionsManager.addOnActivityStartedListener(this)
             }
         }
 
         if (onStoppedSubscription == null) {
-            onStoppedSubscription = ActivityLifecycleCallback { _ ->
+            onStoppedSubscription = ActivityLifecycleCallback { activity ->
+                var enteredBackground = false
                 //Update open activity count
                 if (activityCount > 0) {
                     activityCount -= 1
+                    if (activityCount == 0L && !activity.isChangingConfigurations && !isBackground) {
+                        isBackground = true
+                        enteredBackground = true
+                    }
                 }
 
                 //Notify new count
@@ -68,6 +85,12 @@ internal class CurrentActiveActivityCountProviderImpl(
                 //Notify stop activity
                 activityStopListener.forEach {
                     it.invoke()
+                }
+
+                if (enteredBackground) {
+                    foregroundStateListeners.forEach {
+                        it.invoke(false)
+                    }
                 }
             }.apply {
                 activityActionsManager.addOnActivityStoppedListener(this)
@@ -92,5 +115,9 @@ internal class CurrentActiveActivityCountProviderImpl(
      */
     override fun addActivityStopListener(listener: () -> Unit) {
         activityStopListener.add(listener)
+    }
+
+    override fun addForegroundStateListener(listener: (isForeground: Boolean) -> Unit) {
+        foregroundStateListeners.add(listener)
     }
 }

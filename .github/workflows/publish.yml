@@ -61,6 +61,7 @@ jobs:
 
       # Publish
       - name: Publish Attribution
+        id: publish_attribution
         if: ${{ !cancelled() }}
         env:
           OSSRH_USERNAME: ${{ secrets.OSSRH_USERNAME }}
@@ -72,6 +73,7 @@ jobs:
         run: ./gradlew :attribution:publishToSonatype closeAndReleaseSonatypeStagingRepository --no-daemon --no-parallel
 
       - name: Publish Module Advertising
+        id: publish_module_advertising
         if: ${{ !cancelled() }}
         env:
           OSSRH_USERNAME: ${{ secrets.OSSRH_USERNAME }}
@@ -83,6 +85,7 @@ jobs:
         run: ./gradlew :module-advertising:publishToSonatype closeAndReleaseSonatypeStagingRepository --no-daemon --no-parallel
   
       - name: Publish Module Androidid
+        id: publish_module_androidid
         if: ${{ !cancelled() }}
         env:
           OSSRH_USERNAME: ${{ secrets.OSSRH_USERNAME }}
@@ -94,6 +97,7 @@ jobs:
         run: ./gradlew :module-androidid:publishToSonatype closeAndReleaseSonatypeStagingRepository --no-daemon --no-parallel
   
       - name: Publish Module AppsFlyer
+        id: publish_module_appsflyer
         if: ${{ !cancelled() }}
         env:
           OSSRH_USERNAME: ${{ secrets.OSSRH_USERNAME }}
@@ -105,6 +109,7 @@ jobs:
         run: ./gradlew :module-appsflyer:publishToSonatype closeAndReleaseSonatypeStagingRepository --no-daemon --no-parallel
   
       - name: Publish Module Link
+        id: publish_module_link
         if: ${{ !cancelled() }}
         env:
           OSSRH_USERNAME: ${{ secrets.OSSRH_USERNAME }}
@@ -116,6 +121,7 @@ jobs:
         run: ./gradlew :module-link:publishToSonatype closeAndReleaseSonatypeStagingRepository --no-daemon --no-parallel
   
       - name: Publish Module Meta
+        id: publish_module_meta
         if: ${{ !cancelled() }}
         env:
           OSSRH_USERNAME: ${{ secrets.OSSRH_USERNAME }}
@@ -127,6 +133,7 @@ jobs:
         run: ./gradlew :module-meta:publishToSonatype closeAndReleaseSonatypeStagingRepository --no-daemon --no-parallel
   
       - name: Publish Module Network
+        id: publish_module_network
         if: ${{ !cancelled() }}
         env:
           OSSRH_USERNAME: ${{ secrets.OSSRH_USERNAME }}
@@ -138,6 +145,7 @@ jobs:
         run: ./gradlew :module-network:publishToSonatype closeAndReleaseSonatypeStagingRepository --no-daemon --no-parallel
   
       - name: Publish Module Phone
+        id: publish_module_phone
         if: ${{ !cancelled() }}
         env:
           OSSRH_USERNAME: ${{ secrets.OSSRH_USERNAME }}
@@ -149,6 +157,7 @@ jobs:
         run: ./gradlew :module-phone:publishToSonatype closeAndReleaseSonatypeStagingRepository --no-daemon --no-parallel
   
       - name: Publish Module Hardware
+        id: publish_module_hardware
         if: ${{ !cancelled() }}
         env:
           OSSRH_USERNAME: ${{ secrets.OSSRH_USERNAME }}
@@ -160,6 +169,7 @@ jobs:
         run: ./gradlew :module-hardware:publishToSonatype closeAndReleaseSonatypeStagingRepository --no-daemon --no-parallel
 
       - name: Publish Module Status
+        id: publish_module_status
         if: ${{ !cancelled() }}
         env:
           OSSRH_USERNAME: ${{ secrets.OSSRH_USERNAME }}
@@ -171,6 +181,7 @@ jobs:
         run: ./gradlew :module-status:publishToSonatype closeAndReleaseSonatypeStagingRepository --no-daemon --no-parallel
   
       - name: Publish Module Subscription
+        id: publish_module_subscription
         if: ${{ !cancelled() }}
         env:
           OSSRH_USERNAME: ${{ secrets.OSSRH_USERNAME }}
@@ -182,6 +193,7 @@ jobs:
         run: ./gradlew :module-subscription:publishToSonatype closeAndReleaseSonatypeStagingRepository --no-daemon --no-parallel
   
       - name: Publish Module RuStore
+        id: publish_module_rustore
         if: ${{ !cancelled() }}
         env:
           OSSRH_USERNAME: ${{ secrets.OSSRH_USERNAME }}
@@ -193,6 +205,7 @@ jobs:
         run: ./gradlew :module-rustore:publishToSonatype closeAndReleaseSonatypeStagingRepository --no-daemon --no-parallel
 
       - name: Publish Module Huawei
+        id: publish_module_huawei
         if: ${{ !cancelled() }}
         env:
           OSSRH_USERNAME: ${{ secrets.OSSRH_USERNAME }}
@@ -204,6 +217,7 @@ jobs:
         run: ./gradlew :module-huawei:publishToSonatype closeAndReleaseSonatypeStagingRepository --no-daemon --no-parallel
 
       - name: Publish Module TikTok
+        id: publish_module_tiktok
         if: ${{ !cancelled() }}
         env:
           OSSRH_USERNAME: ${{ secrets.OSSRH_USERNAME }}
@@ -215,6 +229,7 @@ jobs:
         run: ./gradlew :module-tiktok:publishToSonatype closeAndReleaseSonatypeStagingRepository --no-daemon --no-parallel
 
       - name: Publish Internal
+        id: publish_internal
         if: ${{ !cancelled() }}
         env:
           OSSRH_USERNAME: ${{ secrets.OSSRH_USERNAME }}
@@ -225,35 +240,42 @@ jobs:
           SNAPSHOT: ${{ secrets.SNAPSHOT }}
         run: ./gradlew :internal:publishToSonatype closeAndReleaseSonatypeStagingRepository --no-daemon --no-parallel
 
-      - name: Tg Release failed
+      - name: Prepare Telegram publication report
+        id: publish_report
+        if: ${{ !cancelled() }}
         continue-on-error: true
-        id: tg_failed
-        if: ${{ failure() }}
-        uses: appleboy/telegram-action@master
+        uses: ./.github/actions/publication-report
         with:
-          to: ${{ secrets.TELEGRAM_TO }}
-          token: ${{ secrets.TELEGRAM_TOKEN }}
-          format: markdown
-          disable_web_page_preview: true
-          message: |
-            🔴 Android `${{ steps.version_tag.outputs.VERSION }}` release failed
-
-            [Github Action](${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }})
+          title: Android ${{ steps.version_tag.outputs.VERSION }} release
+          changelog-url: ${{ github.server_url }}/${{ github.repository }}/blob/${{ github.ref_name }}/CHANGELOG.md
+          # Keep each package in the report even if its publication is disabled.
+          packages: |
+            attribution=${{ steps.publish_attribution.outcome }}
+            module-advertising=${{ steps.publish_module_advertising.outcome }}
+            module-androidid=${{ steps.publish_module_androidid.outcome }}
+            module-appsflyer=${{ steps.publish_module_appsflyer.outcome }}
+            module-hardware=${{ steps.publish_module_hardware.outcome }}
+            module-huawei=${{ steps.publish_module_huawei.outcome }}
+            module-link=${{ steps.publish_module_link.outcome }}
+            module-meta=${{ steps.publish_module_meta.outcome }}
+            module-network=${{ steps.publish_module_network.outcome }}
+            module-phone=${{ steps.publish_module_phone.outcome }}
+            module-rustore=${{ steps.publish_module_rustore.outcome }}
+            module-status=${{ steps.publish_module_status.outcome }}
+            module-subscription=${{ steps.publish_module_subscription.outcome }}
+            module-tiktok=${{ steps.publish_module_tiktok.outcome }}
+            internal=${{ steps.publish_internal.outcome }}
 
       - name: Tg Release
         continue-on-error: true
-        id: tg_success
-        if: ${{ success() }}
+        if: ${{ !cancelled() && steps.publish_report.outcome == 'success' }}
         uses: appleboy/telegram-action@master
         with:
           to: ${{ secrets.TELEGRAM_TO }}
           token: ${{ secrets.TELEGRAM_TOKEN }}
           format: markdown
           disable_web_page_preview: true
-          message: |
-            🟢 Android `${{ steps.version_tag.outputs.VERSION }}` release
-
-            [Changelog](https://github.com/${{ github.repository }}/blob/${{ github.ref_name }}/CHANGELOG.md)
+          message: ${{ steps.publish_report.outputs.message }}
 
       # Release
       - name: Release

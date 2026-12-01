@@ -31,7 +31,7 @@ allprojects {
         mavenCentral()
         maven { url "https://jitpack.io" }
         maven {
-            url = uri("https://artifactory-external.vkpartner.ru/artifactory/maven")
+            url = uri("https://nexus-external.rustore.ru/repository/maven-rustore-exposed")
         }
         maven { url 'https://developer.huawei.com/repo/' }
     }
@@ -59,7 +59,7 @@ tasks.register('clean', Delete) {
 }
 
 ext {
-    affiseVersion = "1.7.18"
+    affiseVersion = "1.7.19"
 
     compose_compiler_version = "1.5.14"
     compose_bom = "2024.10.01"

@@ -52,7 +52,7 @@ internal object InternalApi {
     /**
      * Send internal event
      */
-    fun sendInternalEvent(event: InternalEvent) {
-        Affise.api?.storeInternalEventUseCase?.storeInternalEvent(event)
+    fun sendInternalEvent(event: InternalEvent, onSaved: (() -> Unit)? = null) {
+        Affise.api?.storeInternalEventUseCase?.storeInternalEvent(event, onSaved)
     }
 }
