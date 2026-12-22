@@ -1,11 +1,13 @@
 package com.affise.attribution.usecase
 
 import android.app.Application
+import com.affise.attribution.internal.InternalEventManager
 import com.affise.attribution.modules.AffiseModuleManager
 import com.affise.attribution.modules.AffiseModules
 import com.affise.attribution.modules.huawei.AffiseHuaweiApi
 import com.affise.attribution.modules.rustore.AffiseRuStoreApi
 import com.affise.attribution.modules.store.StoreApi
+import com.affise.attribution.parameters.ProviderType
 import com.affise.attribution.referrer.AffiseReferrerData
 import com.affise.attribution.referrer.OnReferrerCallback
 import com.affise.attribution.referrer.ReferrerKey
@@ -28,7 +30,7 @@ class StoreInstallReferrerUseCase(
         this.onFinished = onFinished
     }
 
-    fun init(moduleManager: AffiseModuleManager) {
+    fun init(moduleManager: AffiseModuleManager, internalEventManager: InternalEventManager) {
         storeModule = when (storeUseCase.getStore()) {
             StoreUseCase.HUAWEI -> moduleManager.api<AffiseHuaweiApi>(AffiseModules.Huawei)
             StoreUseCase.RUSTORE -> moduleManager.api<AffiseRuStoreApi>(AffiseModules.RuStore)
@@ -36,7 +38,13 @@ class StoreInstallReferrerUseCase(
             else -> googleInstallReferrerUseCase
         }
 
+        val previousReferrer = getPartnerKeyOrReferrer()
         startInstallReferrerRetrieve {
+            val referrer = getPartnerKeyOrReferrer()
+            if (!referrer.isNullOrBlank() && referrer != previousReferrer) {
+                internalEventManager.sendValueChange(mapOf(ProviderType.REFERRER to referrer))
+            }
+
             handleReferrerCallback()
 
             onFinished?.invoke()

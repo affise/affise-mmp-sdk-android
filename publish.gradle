@@ -1,11 +1,5 @@
 apply plugin: "maven-publish"
-apply plugin: "signing"
 apply plugin: "org.jetbrains.dokka"
-
-tasks.register("androidSourcesJar", Jar) {
-    archiveClassifier.set("sources")
-    from(android.sourceSets.main.java.srcDirs)
-}
 
 tasks.register("androidJavadocJar", Jar) {
     archiveClassifier.set("javadoc")
@@ -15,9 +9,8 @@ tasks.register("androidJavadocJar", Jar) {
 
 android {
     publishing {
-        singleVariant("affiseRelease") {
+        singleVariant("release") {
             withSourcesJar()
-            withJavadocJar()
         }
     }
 }
@@ -29,16 +22,11 @@ afterEvaluate {
                 from components.release
 
                 groupId = "com.affise"
-                version = asSnapshot(affiseVersion, snapshot)
+                version = affiseVersion
 
                 artifact androidJavadocJar
 
                 pom {
-                    signing {
-                        useInMemoryPgpKeys(signingKeyId, signingKey, signingPassword)
-                        sign publishing.publications
-                    }
-
                     name = artifactId
                     description = "affise"
                     url = "https://affise.com/"
@@ -66,21 +54,17 @@ afterEvaluate {
 
         repositories {
             maven {
-                url = version.endsWith("SNAPSHOT") ? snapshotsRepoUrl : releasesRepoUrl
+                name = "GAR"
+                url = uri("https://europe-west4-maven.pkg.dev/ma-sdk/sdk")
 
                 credentials {
-                    username ossrhUsername
-                    password ossrhPassword
+                    username = "_json_key_base64"
+                    password = System.getenv("GAR_JSON_KEY_BASE64")
+                }
+                authentication {
+                    basic(BasicAuthentication)
                 }
             }
         }
     }
-}
-
-static def asSnapshot(String version, boolean value) {
-    var result = version
-    if (value && !result.endsWith("SNAPSHOT")) {
-        result += "-SNAPSHOT"
-    }
-    return result
 }

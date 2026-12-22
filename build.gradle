@@ -4,7 +4,6 @@ buildscript {
     ext.dokka_version = "1.9.0"
     ext.agp_version = "8.5.2"
     ext.gms_version = "4.3.15"
-    ext.nexus_publish_version = "2.0.0"
 
     repositories {
         google()
@@ -19,10 +18,6 @@ buildscript {
         // NOTE: Do not place your application dependencies here; they belong
         // in the individual module build.gradle files
     }
-}
-
-plugins {
-    id "io.github.gradle-nexus.publish-plugin" version "$nexus_publish_version"
 }
 
 allprojects {
@@ -59,7 +54,7 @@ tasks.register('clean', Delete) {
 }
 
 ext {
-    affiseVersion = "1.7.19"
+    affiseVersion = "1.7.20"
 
     compose_compiler_version = "1.5.14"
     compose_bom = "2024.10.01"
@@ -71,7 +66,7 @@ ext {
     tiktokVersion = "latest.release"
 
     rustoreInstallReferrerVersion = "6.1.0"
-    hmsVersion = "3.4.62.300"
+    hmsVersion = "3.4.85.301"
 
     testJunit = "4.13.2"
     testAndroidxJunit = "1.2.1"
@@ -81,59 +76,7 @@ ext {
     testJson = "20210307"
 
     jvmVersion = "1.8"
-
-    nexusServiceUrl = "https://ossrh-staging-api.central.sonatype.com/service/local/"
-    releasesRepoUrl = "https://ossrh-staging-api.central.sonatype.com/service/local/staging/deploy/maven2/"
-    snapshotsRepoUrl = "https://central.sonatype.com/repository/maven-snapshots/"
-
-    ossrhUsername = env("OSSRH_USERNAME", "")
-    ossrhPassword = env("OSSRH_PASSWORD", "")
-    signingKey = env("SIGNING_KEY", "")
-    signingKeyId = env("SIGNING_KEY_ID", "")
-    signingPassword = env("SIGNING_PASSWORD", "")
-    snapshot = env("SNAPSHOT", "false").toBoolean()
 }
 
 group = "com.affise"
-version = asSnapshot(affiseVersion, snapshot)
-
-nexusPublishing {
-    repositories {
-        sonatype {  //only for users registered in Sonatype after 24 Feb 2021
-            nexusUrl.set(uri("$nexusServiceUrl"))
-            snapshotRepositoryUrl.set(uri("$snapshotsRepoUrl"))
-
-            username = ossrhUsername
-            password = ossrhPassword
-        }
-    }
-}
-
-def env(String key, defaultValue) {
-    var value = System.getenv(key)
-    if (value != null) return value
-    value = localProp(key)
-    if (value != null) return value
-    return defaultValue
-}
-
-def localProp(String key) {
-    var localPropertiesFile = project.rootProject.file('local.properties')
-    if (!localPropertiesFile.exists()) return null
-    var properties = new Properties()
-    try {
-        localPropertiesFile.withReader('UTF-8') { reader ->
-            properties.load(reader)
-        }
-        return properties.getProperty(key)
-    } catch(ignored) { }
-    return null
-}
-
-static def asSnapshot(String version, boolean value) {
-    var result = version
-    if (value && !result.endsWith('SNAPSHOT')) {
-        result += "-SNAPSHOT"
-    }
-    return result
-}
+version = affiseVersion

@@ -53,6 +53,6 @@ internal class BroadcastAffiseUseCase(
         persistentUseCase.init(moduleManager)
         firstAppOpenUseCase.onAppCreated()
 
-        storeInstallReferrerUseCase.init(moduleManager)
+        storeInstallReferrerUseCase.init(moduleManager, internalEventManager)
     }
 }

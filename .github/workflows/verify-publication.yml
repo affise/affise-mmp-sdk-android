@@ -1,0 +1,47 @@
+name: Verify publication
+run-name: Verify publication ${{ github.ref_name }}
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: Verify Affise Libraries (no publication)
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+
+      - name: Set up JDK
+        uses: actions/setup-java@v5
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Cache Gradle and wrapper
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+          key: ${{ runner.os }}-gradle-${{ hashFiles('**/*.gradle*') }}
+          restore-keys: |
+            ${{ runner.os }}-gradle-
+
+      - name: Grant Permission for Gradlew to Execute
+        run: chmod +x gradlew
+
+      - name: Prepare publication artifacts locally
+        run: >-
+          ./gradlew generatePomFileForAffiseReleasePublication
+          generateMetadataFileForAffiseReleasePublication androidJavadocJar
+          --no-daemon --no-parallel
+
+      - name: Verify GAR publication task graph (dry run)
+        run: >-
+          ./gradlew publishAffiseReleasePublicationToGARRepository
+          --dry-run --no-daemon --no-parallel

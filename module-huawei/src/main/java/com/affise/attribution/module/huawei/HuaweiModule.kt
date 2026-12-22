@@ -3,6 +3,7 @@ package com.affise.attribution.module.huawei
 import android.content.SharedPreferences
 import com.affise.attribution.converter.StringToMD5Converter
 import com.affise.attribution.executors.ExecutorServiceProviderImpl
+import com.affise.attribution.internal.InternalEventManager
 import com.affise.attribution.module.huawei.oaid.OaidManager
 import com.affise.attribution.module.huawei.oaid.OaidManagerImpl
 import com.affise.attribution.module.huawei.parameters.OaidMD5Provider
@@ -14,6 +15,7 @@ import com.affise.attribution.modules.AffiseModule
 import com.affise.attribution.modules.huawei.AffiseHuaweiApi
 import com.affise.attribution.parameters.base.PropertyProvider
 import com.affise.attribution.referrer.AffiseReferrerData
+import com.affise.attribution.session.CurrentActiveActivityCountProvider
 
 
 internal class HuaweiModule : AffiseModule(), AffiseHuaweiApi {
@@ -26,10 +28,20 @@ internal class HuaweiModule : AffiseModule(), AffiseHuaweiApi {
         get<StringToMD5Converter>()
     }
 
+    private val activityCountProvider: CurrentActiveActivityCountProvider? by lazy {
+        get<CurrentActiveActivityCountProvider>()
+    }
+
+    private val internalEventManager: InternalEventManager? by lazy {
+        get<InternalEventManager>()
+    }
+
     private val oaidManager: OaidManager by lazy {
         OaidManagerImpl(
             logsManager,
             ExecutorServiceProviderImpl("OAID Worker"),
+            activityCountProvider,
+            internalEventManager,
         )
     }
 

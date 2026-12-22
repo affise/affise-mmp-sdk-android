@@ -1,10 +1,10 @@
-package com.affise.attribution.parameters
+package com.affise.attribution.internal
 
-import com.affise.attribution.internal.StoreInternalEventUseCase
 import com.affise.attribution.internal.predefined.ProviderValueChangeInternalEvent
+import com.affise.attribution.parameters.ProviderType
 import com.affise.attribution.usecase.SendDataToServerUseCase
 
-class ProviderManager internal constructor(
+class InternalEventManager internal constructor(
     private val storeInternalEventUseCase: StoreInternalEventUseCase,
     private val sendDataToServerUseCase: SendDataToServerUseCase,
 ) {

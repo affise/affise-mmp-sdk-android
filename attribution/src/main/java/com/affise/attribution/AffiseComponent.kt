@@ -29,7 +29,6 @@ import com.affise.attribution.network.CloudRepository
 import com.affise.attribution.network.CloudRepositoryImpl
 import com.affise.attribution.network.HttpClient
 import com.affise.attribution.network.HttpClientImpl
-import com.affise.attribution.parameters.ProviderManager
 import com.affise.attribution.parameters.base.PropertiesProviderFactory
 import com.affise.attribution.parameters.factory.PostBackModelFactory
 import com.affise.attribution.preferences.ApplicationLifecyclePreferencesRepositoryImpl
@@ -352,8 +351,8 @@ internal open class AffiseComponent(
         )
     }
 
-    private val providerManager: ProviderManager by lazy {
-        ProviderManager(storeInternalEventUseCase, sendDataToServerUseCase)
+    protected val internalEventManager: InternalEventManager by lazy {
+        InternalEventManager(storeInternalEventUseCase, sendDataToServerUseCase)
     }
 
     /**
@@ -592,7 +591,7 @@ internal open class AffiseComponent(
                 initProperties,
                 preferencesUseCase,
                 activityCountProvider,
-                providerManager,
+                internalEventManager,
             )
         )
         persistentUseCase.init(moduleManager)
@@ -604,7 +603,7 @@ internal open class AffiseComponent(
         storeInstallReferrerUseCase.onReferrerSetupFinished {
             sendDataToServerUseCase.send(withDelay = false)
         }
-        storeInstallReferrerUseCase.init(moduleManager)
+        storeInstallReferrerUseCase.init(moduleManager, internalEventManager)
     }
 
     companion object {

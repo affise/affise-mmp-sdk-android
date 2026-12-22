@@ -10,20 +10,20 @@
 
 | Artifact                         | Version                                                                                                                                                                         |
 |----------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| `com.affise:attribution`         | [![attribution](https://img.shields.io/maven-central/v/com.affise/attribution?label=latest)](https://central.sonatype.com/artifact/com.affise/attribution)                         |
-| `com.affise:module-advertising`  | [![module-advertising](https://img.shields.io/maven-central/v/com.affise/module-advertising?label=latest)](https://central.sonatype.com/artifact/com.affise/module-advertising)    |
-| `com.affise:module-androidid`    | [![module-androidid](https://img.shields.io/maven-central/v/com.affise/module-androidid?label=latest)](https://central.sonatype.com/artifact/com.affise/module-androidid)          |
-| `com.affise:module-appsflyer`    | [![module-appsflyer](https://img.shields.io/maven-central/v/com.affise/module-appsflyer?label=latest)](https://central.sonatype.com/artifact/com.affise/module-appsflyer)          |
-| `com.affise:module-link`         | [![module-link](https://img.shields.io/maven-central/v/com.affise/module-link?label=latest)](https://central.sonatype.com/artifact/com.affise/module-link)                         |
-| `com.affise:module-network`      | [![module-network](https://img.shields.io/maven-central/v/com.affise/module-network?label=latest)](https://central.sonatype.com/artifact/com.affise/module-network)                |
-| `com.affise:module-phone`        | [![module-phone](https://img.shields.io/maven-central/v/com.affise/module-phone?label=latest)](https://central.sonatype.com/artifact/com.affise/module-phone)                      |
-| `com.affise:module-hardware`    | [![module-hardware](https://img.shields.io/maven-central/v/com.affise/module-hardware?label=latest)](https://central.sonatype.com/artifact/com.affise/module-hardware)          |
-| `com.affise:module-status`       | [![module-status](https://img.shields.io/maven-central/v/com.affise/module-status?label=latest)](https://central.sonatype.com/artifact/com.affise/module-status)                   |
-| `com.affise:module-subscription` | [![module-subscription](https://img.shields.io/maven-central/v/com.affise/module-subscription?label=latest)](https://central.sonatype.com/artifact/com.affise/module-subscription) |
-| `com.affise:module-rustore`      | [![module-rustore](https://img.shields.io/maven-central/v/com.affise/module-rustore?label=latest)](https://central.sonatype.com/artifact/com.affise/module-rustore)                |
-| `com.affise:module-huawei`       | [![module-huawei](https://img.shields.io/maven-central/v/com.affise/module-huawei?label=latest)](https://central.sonatype.com/artifact/com.affise/module-huawei)                   |
-| `com.affise:module-meta`         | [![module-meta](https://img.shields.io/maven-central/v/com.affise/module-meta?label=latest)](https://central.sonatype.com/artifact/com.affise/module-meta)                         |
-| `com.affise:module-tiktok`       | [![module-tiktok](https://img.shields.io/maven-central/v/com.affise/module-tiktok?label=latest)](https://central.sonatype.com/artifact/com.affise/module-tiktok)                   |
+| `com.affise:attribution`         | [![attribution v1.7.20](https://badges.ws/badge/aar-v1.7.20-3b82f6)](https://europe-west4-maven.pkg.dev/ma-sdk/sdk/com/affise/attribution/1.7.20/attribution-1.7.20.aar) |
+| `com.affise:module-advertising`  | [![module-advertising v1.7.20](https://badges.ws/badge/aar-v1.7.20-3b82f6)](https://europe-west4-maven.pkg.dev/ma-sdk/sdk/com/affise/module-advertising/1.7.20/module-advertising-1.7.20.aar) |
+| `com.affise:module-androidid`    | [![module-androidid v1.7.20](https://badges.ws/badge/aar-v1.7.20-3b82f6)](https://europe-west4-maven.pkg.dev/ma-sdk/sdk/com/affise/module-androidid/1.7.20/module-androidid-1.7.20.aar) |
+| `com.affise:module-appsflyer`    | [![module-appsflyer v1.7.20](https://badges.ws/badge/aar-v1.7.20-3b82f6)](https://europe-west4-maven.pkg.dev/ma-sdk/sdk/com/affise/module-appsflyer/1.7.20/module-appsflyer-1.7.20.aar) |
+| `com.affise:module-link`         | [![module-link v1.7.20](https://badges.ws/badge/aar-v1.7.20-3b82f6)](https://europe-west4-maven.pkg.dev/ma-sdk/sdk/com/affise/module-link/1.7.20/module-link-1.7.20.aar) |
+| `com.affise:module-network`      | [![module-network v1.7.20](https://badges.ws/badge/aar-v1.7.20-3b82f6)](https://europe-west4-maven.pkg.dev/ma-sdk/sdk/com/affise/module-network/1.7.20/module-network-1.7.20.aar) |
+| `com.affise:module-phone`        | [![module-phone v1.7.20](https://badges.ws/badge/aar-v1.7.20-3b82f6)](https://europe-west4-maven.pkg.dev/ma-sdk/sdk/com/affise/module-phone/1.7.20/module-phone-1.7.20.aar) |
+| `com.affise:module-hardware`    | [![module-hardware v1.7.20](https://badges.ws/badge/aar-v1.7.20-3b82f6)](https://europe-west4-maven.pkg.dev/ma-sdk/sdk/com/affise/module-hardware/1.7.20/module-hardware-1.7.20.aar) |
+| `com.affise:module-status`       | [![module-status v1.7.20](https://badges.ws/badge/aar-v1.7.20-3b82f6)](https://europe-west4-maven.pkg.dev/ma-sdk/sdk/com/affise/module-status/1.7.20/module-status-1.7.20.aar) |
+| `com.affise:module-subscription` | [![module-subscription v1.7.20](https://badges.ws/badge/aar-v1.7.20-3b82f6)](https://europe-west4-maven.pkg.dev/ma-sdk/sdk/com/affise/module-subscription/1.7.20/module-subscription-1.7.20.aar) |
+| `com.affise:module-rustore`      | [![module-rustore v1.7.20](https://badges.ws/badge/aar-v1.7.20-3b82f6)](https://europe-west4-maven.pkg.dev/ma-sdk/sdk/com/affise/module-rustore/1.7.20/module-rustore-1.7.20.aar) |
+| `com.affise:module-huawei`       | [![module-huawei v1.7.20](https://badges.ws/badge/aar-v1.7.20-3b82f6)](https://europe-west4-maven.pkg.dev/ma-sdk/sdk/com/affise/module-huawei/1.7.20/module-huawei-1.7.20.aar) |
+| `com.affise:module-meta`         | [![module-meta v1.7.20](https://badges.ws/badge/aar-v1.7.20-3b82f6)](https://europe-west4-maven.pkg.dev/ma-sdk/sdk/com/affise/module-meta/1.7.20/module-meta-1.7.20.aar) |
+| `com.affise:module-tiktok`       | [![module-tiktok v1.7.20](https://badges.ws/badge/aar-v1.7.20-3b82f6)](https://europe-west4-maven.pkg.dev/ma-sdk/sdk/com/affise/module-tiktok/1.7.20/module-tiktok-1.7.20.aar) |
 
 - [Affise Attribution Android Library](#affise-attribution-android-library)
 - [Description](#description)
@@ -128,10 +128,35 @@ referrer.
 
 ### Integrate as dependency
 
+> [!CAUTION]
+>
+> 🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥
+> 
+> Versions `1.7.20+` are published to `Google Artifact Registry`. 
+> 
+> Previously published versions remain available on `Maven Central`.
+>
+> 🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥
+
+Add the repository to `dependencyResolutionManagement.repositories` in your application's `settings.gradle.kts` or `settings.gradle`.
+
+```kotlin
+dependencyResolutionManagement {
+    repositories {
+        google()
+        mavenCentral()
+        maven {
+            url = uri("https://europe-west4-maven.pkg.dev/ma-sdk/sdk")
+            content { includeGroup("com.affise") }
+        }
+    }
+}
+```
+
 For kotlin build script build.gradle.kts use:
 
 ```kotlin
-val affise_version = "1.7.19"
+val affise_version = "1.7.20"
 
 dependencies {
   // Add Affise library 
@@ -158,7 +183,7 @@ dependencies {
 For groovy build script build.gradle use:
 
 ```groovy
-final affise_version = '1.7.19'
+final affise_version = '1.7.20'
 
 dependencies {
     // Add Affise library 
@@ -184,9 +209,9 @@ dependencies {
 
 ### Integrate as file dependency
 
-Download latest Affise SDK (`attribution-1.7.19.aar`)
+Download latest Affise SDK (`attribution-1.7.20.aar`)
 from [releases page](https://github.com/affise/affise-mmp-sdk-android/releases) and place this binary to gradle application
-module lib directory `app/libs/attribution-1.7.19.aar`
+module lib directory `app/libs/attribution-1.7.20.aar`
 
 Add library as gradle file dependency to application module build script
 Add install referrer library
@@ -194,12 +219,12 @@ Add install referrer library
 For kotlin build script build.gradle.kts use:
 
 ```kotlin
-val affise_version = "1.7.19"
+val affise_version = "1.7.20"
 
 dependencies {
     // ...
     // Add Affise library 
-    implementation(files("libs/attribution-1.7.19.aar"))
+    implementation(files("libs/attribution-1.7.20.aar"))
     // Add Affise modules 
     implementation(files("libs/module-advertising-$affise_version.aar"))
     implementation(files("libs/module-androidid-$affise_version.aar"))
@@ -222,7 +247,7 @@ dependencies {
 For groovy build script build.gradle use:
 
 ```groovy
-final affise_version = '1.7.19'
+final affise_version = '1.7.20'
 
 dependencies {
   // ...  
@@ -353,19 +378,19 @@ class App : Application() {
 
 | Module         | Version                                                                                                                                                                         |
 |:---------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| `Advertising`  | [![module-advertising](https://img.shields.io/maven-central/v/com.affise/module-advertising?label=latest)](https://central.sonatype.com/artifact/com.affise/module-advertising)    |
-| `AndroidId`    | [![module-androidid](https://img.shields.io/maven-central/v/com.affise/module-androidid?label=latest)](https://central.sonatype.com/artifact/com.affise/module-androidid)          |
-| `AppsFlyer`    | [![module-appsflyer ](https://img.shields.io/maven-central/v/com.affise/module-appsflyer?label=latest)](https://central.sonatype.com/artifact/com.affise/module-appsflyer)         |
-| `Link`         | [![module-link](https://img.shields.io/maven-central/v/com.affise/module-link?label=latest)](https://central.sonatype.com/artifact/com.affise/module-link)                         |
-| `Network`      | [![module-network](https://img.shields.io/maven-central/v/com.affise/module-network?label=latest)](https://central.sonatype.com/artifact/com.affise/module-network)                |
-| `Phone`        | [![module-phone](https://img.shields.io/maven-central/v/com.affise/module-phone?label=latest)](https://central.sonatype.com/artifact/com.affise/module-phone)                      |
-| `Hardware`     | [![module-hardware](https://img.shields.io/maven-central/v/com.affise/module-hardware?label=latest)](https://central.sonatype.com/artifact/com.affise/module-hardware)          |
-| `Status`       | [![module-status](https://img.shields.io/maven-central/v/com.affise/module-status?label=latest)](https://central.sonatype.com/artifact/com.affise/module-status)                   |
-| `Subscription` | [![module-subscription](https://img.shields.io/maven-central/v/com.affise/module-subscription?label=latest)](https://central.sonatype.com/artifact/com.affise/module-subscription) |
-| `RuStore`      | [![module-rustore](https://img.shields.io/maven-central/v/com.affise/module-rustore?label=latest)](https://central.sonatype.com/artifact/com.affise/module-rustore)                |
-| `Huawei`       | [![module-huawei](https://img.shields.io/maven-central/v/com.affise/module-huawei?label=latest)](https://central.sonatype.com/artifact/com.affise/module-huawei)                   |
-| `Meta`         | [![module-meta](https://img.shields.io/maven-central/v/com.affise/module-meta?label=latest)](https://central.sonatype.com/artifact/com.affise/module-meta)                         |
-| `TikTok`       | [![module-tiktok](https://img.shields.io/maven-central/v/com.affise/module-tiktok?label=latest)](https://central.sonatype.com/artifact/com.affise/module-tiktok)                   |
+| `Advertising`  | [![module-advertising v1.7.20](https://badges.ws/badge/aar-v1.7.20-3b82f6)](https://europe-west4-maven.pkg.dev/ma-sdk/sdk/com/affise/module-advertising/1.7.20/module-advertising-1.7.20.aar) |
+| `AndroidId`    | [![module-androidid v1.7.20](https://badges.ws/badge/aar-v1.7.20-3b82f6)](https://europe-west4-maven.pkg.dev/ma-sdk/sdk/com/affise/module-androidid/1.7.20/module-androidid-1.7.20.aar) |
+| `AppsFlyer`    | [![module-appsflyer v1.7.20](https://badges.ws/badge/aar-v1.7.20-3b82f6)](https://europe-west4-maven.pkg.dev/ma-sdk/sdk/com/affise/module-appsflyer/1.7.20/module-appsflyer-1.7.20.aar) |
+| `Link`         | [![module-link v1.7.20](https://badges.ws/badge/aar-v1.7.20-3b82f6)](https://europe-west4-maven.pkg.dev/ma-sdk/sdk/com/affise/module-link/1.7.20/module-link-1.7.20.aar) |
+| `Network`      | [![module-network v1.7.20](https://badges.ws/badge/aar-v1.7.20-3b82f6)](https://europe-west4-maven.pkg.dev/ma-sdk/sdk/com/affise/module-network/1.7.20/module-network-1.7.20.aar) |
+| `Phone`        | [![module-phone v1.7.20](https://badges.ws/badge/aar-v1.7.20-3b82f6)](https://europe-west4-maven.pkg.dev/ma-sdk/sdk/com/affise/module-phone/1.7.20/module-phone-1.7.20.aar) |
+| `Hardware`     | [![module-hardware v1.7.20](https://badges.ws/badge/aar-v1.7.20-3b82f6)](https://europe-west4-maven.pkg.dev/ma-sdk/sdk/com/affise/module-hardware/1.7.20/module-hardware-1.7.20.aar) |
+| `Status`       | [![module-status v1.7.20](https://badges.ws/badge/aar-v1.7.20-3b82f6)](https://europe-west4-maven.pkg.dev/ma-sdk/sdk/com/affise/module-status/1.7.20/module-status-1.7.20.aar) |
+| `Subscription` | [![module-subscription v1.7.20](https://badges.ws/badge/aar-v1.7.20-3b82f6)](https://europe-west4-maven.pkg.dev/ma-sdk/sdk/com/affise/module-subscription/1.7.20/module-subscription-1.7.20.aar) |
+| `RuStore`      | [![module-rustore v1.7.20](https://badges.ws/badge/aar-v1.7.20-3b82f6)](https://europe-west4-maven.pkg.dev/ma-sdk/sdk/com/affise/module-rustore/1.7.20/module-rustore-1.7.20.aar) |
+| `Huawei`       | [![module-huawei v1.7.20](https://badges.ws/badge/aar-v1.7.20-3b82f6)](https://europe-west4-maven.pkg.dev/ma-sdk/sdk/com/affise/module-huawei/1.7.20/module-huawei-1.7.20.aar) |
+| `Meta`         | [![module-meta v1.7.20](https://badges.ws/badge/aar-v1.7.20-3b82f6)](https://europe-west4-maven.pkg.dev/ma-sdk/sdk/com/affise/module-meta/1.7.20/module-meta-1.7.20.aar) |
+| `TikTok`       | [![module-tiktok v1.7.20](https://badges.ws/badge/aar-v1.7.20-3b82f6)](https://europe-west4-maven.pkg.dev/ma-sdk/sdk/com/affise/module-tiktok/1.7.20/module-tiktok-1.7.20.aar) |
 
 #### Installed active modules
 

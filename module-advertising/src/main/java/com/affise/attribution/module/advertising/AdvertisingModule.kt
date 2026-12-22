@@ -2,6 +2,7 @@ package com.affise.attribution.module.advertising
 
 import com.affise.attribution.converter.StringToMD5Converter
 import com.affise.attribution.executors.ExecutorServiceProviderImpl
+import com.affise.attribution.internal.InternalEventManager
 import com.affise.attribution.module.advertising.advertising.AdvertisingIdManager
 import com.affise.attribution.module.advertising.advertising.AdvertisingIdManagerImpl
 import com.affise.attribution.module.advertising.parameters.AdvertiserTrackingEnabledProvider
@@ -11,7 +12,6 @@ import com.affise.attribution.module.advertising.parameters.GoogleAdvertisingPer
 import com.affise.attribution.module.advertising.parameters.ApplicationTrackingEnabledProvider
 import com.affise.attribution.modules.AffiseModule
 import com.affise.attribution.modules.advertising.AdvertisingApi
-import com.affise.attribution.parameters.ProviderManager
 import com.affise.attribution.parameters.ProviderType
 import com.affise.attribution.parameters.base.PropertyProvider
 import com.affise.attribution.parameters.providers.EmptyStringProvider
@@ -30,8 +30,8 @@ class AdvertisingModule : AffiseModule(), AdvertisingApi {
         get<CurrentActiveActivityCountProvider>()
     }
 
-    private val providerManager: ProviderManager? by lazy {
-        get<ProviderManager>()
+    private val internalEventManager: InternalEventManager? by lazy {
+        get<InternalEventManager>()
     }
 
     private val googleAdvertisingIdProvider: PropertyProvider<*> by lazy {
@@ -59,7 +59,7 @@ class AdvertisingModule : AffiseModule(), AdvertisingApi {
             ExecutorServiceProviderImpl("GAID Worker"),
             logsManager,
             activityCountProvider,
-            providerManager,
+            internalEventManager,
         )
     }
 

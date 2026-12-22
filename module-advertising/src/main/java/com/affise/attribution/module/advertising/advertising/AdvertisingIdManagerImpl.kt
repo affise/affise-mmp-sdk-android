@@ -3,8 +3,8 @@ package com.affise.attribution.module.advertising.advertising
 import android.app.Application
 import android.content.Context
 import com.affise.attribution.executors.ExecutorServiceProvider
+import com.affise.attribution.internal.InternalEventManager
 import com.affise.attribution.logs.LogsManager
-import com.affise.attribution.parameters.ProviderManager
 import com.affise.attribution.parameters.ProviderType
 import com.affise.attribution.session.CurrentActiveActivityCountProvider
 import com.google.android.gms.ads.identifier.AdvertisingIdClient
@@ -21,7 +21,7 @@ internal class AdvertisingIdManagerImpl(
     private val executorProvider: ExecutorServiceProvider,
     private val logsManager: LogsManager?,
     private val activityCountProvider: CurrentActiveActivityCountProvider?,
-    private val providerManager: ProviderManager?,
+    private val internalEventManager: InternalEventManager?,
 ) : AdvertisingIdManager {
 
     /**
@@ -53,7 +53,7 @@ internal class AdvertisingIdManagerImpl(
             refreshAdvertisingInfo(app) {
                 val newId = getAdvertisingId()
                 if (!newId.isNullOrBlank() && newId != previousId) {
-                    providerManager?.sendValueChange(
+                    internalEventManager?.sendValueChange(
                         mapOf(ProviderType.GAID_ADID to newId)
                     )
                 }

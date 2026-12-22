@@ -1,3 +1,15 @@
+// Dependency setup: https://github.com/affise/affise-mmp-sdk-android#integrate-as-dependency
+// dependencyResolutionManagement {
+//     repositories {
+//         google()
+//         mavenCentral()
+//         maven {
+//             url = uri("https://europe-west4-maven.pkg.dev/ma-sdk/sdk")
+//             content { includeGroup("com.affise") }
+//         }
+//     }
+// }
+
 rootProject.name = "AffiseAttributionLib"
 include ":attribution"
 include ":module-androidid"

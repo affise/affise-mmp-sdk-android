@@ -9,6 +9,7 @@ on:
 jobs:
   publish:
     name: Publish Affise Libraries
+    if: ${{ github.event_name == 'push' && startsWith(github.ref, 'refs/tags/') }}
     runs-on: ubuntu-latest
 
     steps:
@@ -64,181 +65,106 @@ jobs:
         id: publish_attribution
         if: ${{ !cancelled() }}
         env:
-          OSSRH_USERNAME: ${{ secrets.OSSRH_USERNAME }}
-          OSSRH_PASSWORD: ${{ secrets.OSSRH_PASSWORD }}
-          SIGNING_KEY: ${{ secrets.SIGNING_KEY }}
-          SIGNING_PASSWORD: ${{ secrets.SIGNING_PASSWORD }}
-          SIGNING_KEY_ID: ${{ secrets.SIGNING_KEY_ID }}
-          SNAPSHOT: ${{ secrets.SNAPSHOT }}
-        run: ./gradlew :attribution:publishToSonatype closeAndReleaseSonatypeStagingRepository --no-daemon --no-parallel
+          GAR_JSON_KEY_BASE64: ${{ secrets.GAR_JSON_KEY_BASE64 }}
+        run: ./gradlew :attribution:publishAffiseReleasePublicationToGARRepository --no-daemon --no-parallel
 
       - name: Publish Module Advertising
         id: publish_module_advertising
         if: ${{ !cancelled() }}
         env:
-          OSSRH_USERNAME: ${{ secrets.OSSRH_USERNAME }}
-          OSSRH_PASSWORD: ${{ secrets.OSSRH_PASSWORD }}
-          SIGNING_KEY: ${{ secrets.SIGNING_KEY }}
-          SIGNING_PASSWORD: ${{ secrets.SIGNING_PASSWORD }}
-          SIGNING_KEY_ID: ${{ secrets.SIGNING_KEY_ID }}
-          SNAPSHOT: ${{ secrets.SNAPSHOT }}
-        run: ./gradlew :module-advertising:publishToSonatype closeAndReleaseSonatypeStagingRepository --no-daemon --no-parallel
+          GAR_JSON_KEY_BASE64: ${{ secrets.GAR_JSON_KEY_BASE64 }}
+        run: ./gradlew :module-advertising:publishAffiseReleasePublicationToGARRepository --no-daemon --no-parallel
   
       - name: Publish Module Androidid
         id: publish_module_androidid
         if: ${{ !cancelled() }}
         env:
-          OSSRH_USERNAME: ${{ secrets.OSSRH_USERNAME }}
-          OSSRH_PASSWORD: ${{ secrets.OSSRH_PASSWORD }}
-          SIGNING_KEY: ${{ secrets.SIGNING_KEY }}
-          SIGNING_PASSWORD: ${{ secrets.SIGNING_PASSWORD }}
-          SIGNING_KEY_ID: ${{ secrets.SIGNING_KEY_ID }}
-          SNAPSHOT: ${{ secrets.SNAPSHOT }}
-        run: ./gradlew :module-androidid:publishToSonatype closeAndReleaseSonatypeStagingRepository --no-daemon --no-parallel
+          GAR_JSON_KEY_BASE64: ${{ secrets.GAR_JSON_KEY_BASE64 }}
+        run: ./gradlew :module-androidid:publishAffiseReleasePublicationToGARRepository --no-daemon --no-parallel
   
       - name: Publish Module AppsFlyer
         id: publish_module_appsflyer
         if: ${{ !cancelled() }}
         env:
-          OSSRH_USERNAME: ${{ secrets.OSSRH_USERNAME }}
-          OSSRH_PASSWORD: ${{ secrets.OSSRH_PASSWORD }}
-          SIGNING_KEY: ${{ secrets.SIGNING_KEY }}
-          SIGNING_PASSWORD: ${{ secrets.SIGNING_PASSWORD }}
-          SIGNING_KEY_ID: ${{ secrets.SIGNING_KEY_ID }}
-          SNAPSHOT: ${{ secrets.SNAPSHOT }}
-        run: ./gradlew :module-appsflyer:publishToSonatype closeAndReleaseSonatypeStagingRepository --no-daemon --no-parallel
+          GAR_JSON_KEY_BASE64: ${{ secrets.GAR_JSON_KEY_BASE64 }}
+        run: ./gradlew :module-appsflyer:publishAffiseReleasePublicationToGARRepository --no-daemon --no-parallel
   
       - name: Publish Module Link
         id: publish_module_link
         if: ${{ !cancelled() }}
         env:
-          OSSRH_USERNAME: ${{ secrets.OSSRH_USERNAME }}
-          OSSRH_PASSWORD: ${{ secrets.OSSRH_PASSWORD }}
-          SIGNING_KEY: ${{ secrets.SIGNING_KEY }}
-          SIGNING_PASSWORD: ${{ secrets.SIGNING_PASSWORD }}
-          SIGNING_KEY_ID: ${{ secrets.SIGNING_KEY_ID }}
-          SNAPSHOT: ${{ secrets.SNAPSHOT }}
-        run: ./gradlew :module-link:publishToSonatype closeAndReleaseSonatypeStagingRepository --no-daemon --no-parallel
+          GAR_JSON_KEY_BASE64: ${{ secrets.GAR_JSON_KEY_BASE64 }}
+        run: ./gradlew :module-link:publishAffiseReleasePublicationToGARRepository --no-daemon --no-parallel
   
       - name: Publish Module Meta
         id: publish_module_meta
         if: ${{ !cancelled() }}
         env:
-          OSSRH_USERNAME: ${{ secrets.OSSRH_USERNAME }}
-          OSSRH_PASSWORD: ${{ secrets.OSSRH_PASSWORD }}
-          SIGNING_KEY: ${{ secrets.SIGNING_KEY }}
-          SIGNING_PASSWORD: ${{ secrets.SIGNING_PASSWORD }}
-          SIGNING_KEY_ID: ${{ secrets.SIGNING_KEY_ID }}
-          SNAPSHOT: ${{ secrets.SNAPSHOT }}
-        run: ./gradlew :module-meta:publishToSonatype closeAndReleaseSonatypeStagingRepository --no-daemon --no-parallel
+          GAR_JSON_KEY_BASE64: ${{ secrets.GAR_JSON_KEY_BASE64 }}
+        run: ./gradlew :module-meta:publishAffiseReleasePublicationToGARRepository --no-daemon --no-parallel
   
       - name: Publish Module Network
         id: publish_module_network
         if: ${{ !cancelled() }}
         env:
-          OSSRH_USERNAME: ${{ secrets.OSSRH_USERNAME }}
-          OSSRH_PASSWORD: ${{ secrets.OSSRH_PASSWORD }}
-          SIGNING_KEY: ${{ secrets.SIGNING_KEY }}
-          SIGNING_PASSWORD: ${{ secrets.SIGNING_PASSWORD }}
-          SIGNING_KEY_ID: ${{ secrets.SIGNING_KEY_ID }}
-          SNAPSHOT: ${{ secrets.SNAPSHOT }}
-        run: ./gradlew :module-network:publishToSonatype closeAndReleaseSonatypeStagingRepository --no-daemon --no-parallel
+          GAR_JSON_KEY_BASE64: ${{ secrets.GAR_JSON_KEY_BASE64 }}
+        run: ./gradlew :module-network:publishAffiseReleasePublicationToGARRepository --no-daemon --no-parallel
   
       - name: Publish Module Phone
         id: publish_module_phone
         if: ${{ !cancelled() }}
         env:
-          OSSRH_USERNAME: ${{ secrets.OSSRH_USERNAME }}
-          OSSRH_PASSWORD: ${{ secrets.OSSRH_PASSWORD }}
-          SIGNING_KEY: ${{ secrets.SIGNING_KEY }}
-          SIGNING_PASSWORD: ${{ secrets.SIGNING_PASSWORD }}
-          SIGNING_KEY_ID: ${{ secrets.SIGNING_KEY_ID }}
-          SNAPSHOT: ${{ secrets.SNAPSHOT }}
-        run: ./gradlew :module-phone:publishToSonatype closeAndReleaseSonatypeStagingRepository --no-daemon --no-parallel
+          GAR_JSON_KEY_BASE64: ${{ secrets.GAR_JSON_KEY_BASE64 }}
+        run: ./gradlew :module-phone:publishAffiseReleasePublicationToGARRepository --no-daemon --no-parallel
   
       - name: Publish Module Hardware
         id: publish_module_hardware
         if: ${{ !cancelled() }}
         env:
-          OSSRH_USERNAME: ${{ secrets.OSSRH_USERNAME }}
-          OSSRH_PASSWORD: ${{ secrets.OSSRH_PASSWORD }}
-          SIGNING_KEY: ${{ secrets.SIGNING_KEY }}
-          SIGNING_PASSWORD: ${{ secrets.SIGNING_PASSWORD }}
-          SIGNING_KEY_ID: ${{ secrets.SIGNING_KEY_ID }}
-          SNAPSHOT: ${{ secrets.SNAPSHOT }}
-        run: ./gradlew :module-hardware:publishToSonatype closeAndReleaseSonatypeStagingRepository --no-daemon --no-parallel
+          GAR_JSON_KEY_BASE64: ${{ secrets.GAR_JSON_KEY_BASE64 }}
+        run: ./gradlew :module-hardware:publishAffiseReleasePublicationToGARRepository --no-daemon --no-parallel
 
       - name: Publish Module Status
         id: publish_module_status
         if: ${{ !cancelled() }}
         env:
-          OSSRH_USERNAME: ${{ secrets.OSSRH_USERNAME }}
-          OSSRH_PASSWORD: ${{ secrets.OSSRH_PASSWORD }}
-          SIGNING_KEY: ${{ secrets.SIGNING_KEY }}
-          SIGNING_PASSWORD: ${{ secrets.SIGNING_PASSWORD }}
-          SIGNING_KEY_ID: ${{ secrets.SIGNING_KEY_ID }}
-          SNAPSHOT: ${{ secrets.SNAPSHOT }}
-        run: ./gradlew :module-status:publishToSonatype closeAndReleaseSonatypeStagingRepository --no-daemon --no-parallel
+          GAR_JSON_KEY_BASE64: ${{ secrets.GAR_JSON_KEY_BASE64 }}
+        run: ./gradlew :module-status:publishAffiseReleasePublicationToGARRepository --no-daemon --no-parallel
   
       - name: Publish Module Subscription
         id: publish_module_subscription
         if: ${{ !cancelled() }}
         env:
-          OSSRH_USERNAME: ${{ secrets.OSSRH_USERNAME }}
-          OSSRH_PASSWORD: ${{ secrets.OSSRH_PASSWORD }}
-          SIGNING_KEY: ${{ secrets.SIGNING_KEY }}
-          SIGNING_PASSWORD: ${{ secrets.SIGNING_PASSWORD }}
-          SIGNING_KEY_ID: ${{ secrets.SIGNING_KEY_ID }}
-          SNAPSHOT: ${{ secrets.SNAPSHOT }}
-        run: ./gradlew :module-subscription:publishToSonatype closeAndReleaseSonatypeStagingRepository --no-daemon --no-parallel
+          GAR_JSON_KEY_BASE64: ${{ secrets.GAR_JSON_KEY_BASE64 }}
+        run: ./gradlew :module-subscription:publishAffiseReleasePublicationToGARRepository --no-daemon --no-parallel
   
       - name: Publish Module RuStore
         id: publish_module_rustore
         if: ${{ !cancelled() }}
         env:
-          OSSRH_USERNAME: ${{ secrets.OSSRH_USERNAME }}
-          OSSRH_PASSWORD: ${{ secrets.OSSRH_PASSWORD }}
-          SIGNING_KEY: ${{ secrets.SIGNING_KEY }}
-          SIGNING_PASSWORD: ${{ secrets.SIGNING_PASSWORD }}
-          SIGNING_KEY_ID: ${{ secrets.SIGNING_KEY_ID }}
-          SNAPSHOT: ${{ secrets.SNAPSHOT }}
-        run: ./gradlew :module-rustore:publishToSonatype closeAndReleaseSonatypeStagingRepository --no-daemon --no-parallel
+          GAR_JSON_KEY_BASE64: ${{ secrets.GAR_JSON_KEY_BASE64 }}
+        run: ./gradlew :module-rustore:publishAffiseReleasePublicationToGARRepository --no-daemon --no-parallel
 
       - name: Publish Module Huawei
         id: publish_module_huawei
         if: ${{ !cancelled() }}
         env:
-          OSSRH_USERNAME: ${{ secrets.OSSRH_USERNAME }}
-          OSSRH_PASSWORD: ${{ secrets.OSSRH_PASSWORD }}
-          SIGNING_KEY: ${{ secrets.SIGNING_KEY }}
-          SIGNING_PASSWORD: ${{ secrets.SIGNING_PASSWORD }}
-          SIGNING_KEY_ID: ${{ secrets.SIGNING_KEY_ID }}
-          SNAPSHOT: ${{ secrets.SNAPSHOT }}
-        run: ./gradlew :module-huawei:publishToSonatype closeAndReleaseSonatypeStagingRepository --no-daemon --no-parallel
+          GAR_JSON_KEY_BASE64: ${{ secrets.GAR_JSON_KEY_BASE64 }}
+        run: ./gradlew :module-huawei:publishAffiseReleasePublicationToGARRepository --no-daemon --no-parallel
 
       - name: Publish Module TikTok
         id: publish_module_tiktok
         if: ${{ !cancelled() }}
         env:
-          OSSRH_USERNAME: ${{ secrets.OSSRH_USERNAME }}
-          OSSRH_PASSWORD: ${{ secrets.OSSRH_PASSWORD }}
-          SIGNING_KEY: ${{ secrets.SIGNING_KEY }}
-          SIGNING_PASSWORD: ${{ secrets.SIGNING_PASSWORD }}
-          SIGNING_KEY_ID: ${{ secrets.SIGNING_KEY_ID }}
-          SNAPSHOT: ${{ secrets.SNAPSHOT }}
-        run: ./gradlew :module-tiktok:publishToSonatype closeAndReleaseSonatypeStagingRepository --no-daemon --no-parallel
+          GAR_JSON_KEY_BASE64: ${{ secrets.GAR_JSON_KEY_BASE64 }}
+        run: ./gradlew :module-tiktok:publishAffiseReleasePublicationToGARRepository --no-daemon --no-parallel
 
       - name: Publish Internal
         id: publish_internal
         if: ${{ !cancelled() }}
         env:
-          OSSRH_USERNAME: ${{ secrets.OSSRH_USERNAME }}
-          OSSRH_PASSWORD: ${{ secrets.OSSRH_PASSWORD }}
-          SIGNING_KEY: ${{ secrets.SIGNING_KEY }}
-          SIGNING_PASSWORD: ${{ secrets.SIGNING_PASSWORD }}
-          SIGNING_KEY_ID: ${{ secrets.SIGNING_KEY_ID }}
-          SNAPSHOT: ${{ secrets.SNAPSHOT }}
-        run: ./gradlew :internal:publishToSonatype closeAndReleaseSonatypeStagingRepository --no-daemon --no-parallel
+          GAR_JSON_KEY_BASE64: ${{ secrets.GAR_JSON_KEY_BASE64 }}
+        run: ./gradlew :internal:publishAffiseReleasePublicationToGARRepository --no-daemon --no-parallel
 
       - name: Prepare Telegram publication report
         id: publish_report
@@ -246,7 +172,7 @@ jobs:
         continue-on-error: true
         uses: ./.github/actions/publication-report
         with:
-          title: Android ${{ steps.version_tag.outputs.VERSION }} release
+          title: Android `${{ steps.version_tag.outputs.VERSION }}` release
           changelog-url: ${{ github.server_url }}/${{ github.repository }}/blob/${{ github.ref_name }}/CHANGELOG.md
           # Keep each package in the report even if its publication is disabled.
           packages: |

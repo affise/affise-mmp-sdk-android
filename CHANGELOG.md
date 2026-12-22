@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.7.20] - 2026-12-22
+
+### Changed
+
+- Migrate from `Sonatype` to `Google Artifact Registry`
+- Provider `OAID` update
+- Provider `REFERRER` update
+
 ## [1.7.19] - 2026-12-01
 
 ### Fixed
@@ -560,6 +568,7 @@
 - Improve `AffiseModuleManager`
 - Update gradle for demo app
 
+[1.7.20]: https://github.com/affise/affise-mmp-sdk-android/compare/v1.7.19...v1.7.20
 [1.7.19]: https://github.com/affise/affise-mmp-sdk-android/compare/v1.7.18...v1.7.19
 [1.7.18]: https://github.com/affise/affise-mmp-sdk-android/compare/v1.7.17...v1.7.18
 [1.7.17]: https://github.com/affise/affise-mmp-sdk-android/compare/v1.7.16...v1.7.17
